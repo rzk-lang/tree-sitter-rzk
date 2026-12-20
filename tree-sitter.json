@@ -1,0 +1,21 @@
+{
+  "grammars": [
+    {
+      "name": "rzk",
+      "scope": "source.rzk",
+      "path": ".",
+      "file-types": [
+        "rzk"
+      ],
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "BSD-3-Clause",
+    "description": "Tree-sitter grammar for Rzk",
+    "links": {
+      "repository": "https://github.com/rzk-lang/tree-sitter-rzk"
+    }
+  }
+}

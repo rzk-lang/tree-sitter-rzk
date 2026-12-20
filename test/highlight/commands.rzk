@@ -1,0 +1,17 @@
+#define id (A : U) : A -> A
+-- <- keyword
+--      ^ function
+--          ^ variable.parameter
+--              ^ type.builtin
+--                     ^ operator
+  := ?goal
+--   ^ variable.special
+
+#data bit := zero | one
+--    ^ type
+--           ^ constructor
+--                  ^ constructor
+
+#def test : bit := match zero (zero => one | one => zero)
+--                 ^ keyword
+--                             ^ constructor

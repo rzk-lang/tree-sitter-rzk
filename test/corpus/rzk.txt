@@ -1,0 +1,216 @@
+==================
+Commands and comments
+==================
+
+#lang rzk-1;
+-- A local assumption
+#section S
+#assume A B : U
+{-#end S-}
+#postulate f uses (A B) : A -> B
+#end S
+
+---
+
+(source_file
+  (language)
+  (line_comment)
+  (section
+    (identifier))
+  (assumption
+    (identifier)
+    (identifier)
+    (universe))
+  (block_comment)
+  (postulate
+    (identifier)
+    (uses
+      (identifier)
+      (identifier))
+    (function_type
+      (identifier)
+      (identifier)))
+  (end_section
+    (identifier)))
+
+==================
+Definition and application
+==================
+
+#define twice (A : U) (f : A → A) : A → A
+  := \ x → f (f x)
+
+---
+
+(source_file
+  (definition
+    (identifier)
+    (parameter
+      (identifier)
+      (universe))
+    (parameter
+      (identifier)
+      (function_type
+        (identifier)
+        (identifier)))
+    (function_type
+      (identifier)
+      (identifier))
+    (lambda
+      (identifier)
+      (application
+        (identifier)
+        (parenthesized
+          (application
+            (identifier)
+            (identifier)))))))
+
+==================
+Dependent pairs and identity types
+==================
+
+#def point (A : U) (a : A) : Σ (x : A), x =_{A} a
+  := (a, refl_{a})
+
+---
+
+(source_file
+  (definition
+    (identifier)
+    (parameter
+      (identifier)
+      (universe))
+    (parameter
+      (identifier)
+      (identifier))
+    (sigma_type
+      (sigma_parameter
+        (identifier)
+        (identifier))
+      (identity_type
+        (identifier)
+        (identifier)
+        (identifier)))
+    (tuple
+      (identifier)
+      (reflexivity
+        (identifier)))))
+
+==================
+Holes and restricted types
+==================
+
+#check ?path : (t : 2) -> A [t === 0_2 |-> a, t ≡ 1₂ ↦ ?]
+
+---
+
+(source_file
+  (check
+    (hole)
+    (function_type
+      (domain
+        (identifier)
+        (constant))
+      (restricted_type
+        (identifier)
+        (restriction
+          (comparison
+            (identifier)
+            (constant))
+          (identifier))
+        (restriction
+          (comparison
+            (identifier)
+            (constant))
+          (hole))))))
+
+==================
+Data and pattern matching
+==================
+
+#data bit := zero | one
+#def flip (b : bit) : bit := match b (zero ⇒ one | one => zero)
+
+---
+
+(source_file
+  (data
+    (identifier)
+    (constructor
+      (identifier))
+    (constructor
+      (identifier)))
+  (definition
+    (identifier)
+    (parameter
+      (identifier)
+      (identifier))
+    (identifier)
+    (match
+      (identifier)
+      (branch
+        (identifier)
+        (identifier))
+      (branch
+        (identifier)
+        (identifier)))))
+
+==================
+Modalities and let bindings
+==================
+
+#def keep (x :♭ A) : A := let y := x in y
+
+---
+
+(source_file
+  (definition
+    (identifier)
+    (parameter
+      (identifier)
+      (modal_colon)
+      (identifier))
+    (identifier)
+    (let
+      (identifier)
+      (identifier)
+      (identifier))))
+
+==================
+Options and computation
+==================
+
+#set-option "rstt-safe" = "off"
+#compute-whnf first (unit, unit)
+#unset-option "rstt-safe"
+
+---
+
+(source_file
+  (option
+    (string)
+    (string))
+  (compute
+    (projection
+      (tuple
+        (constant)
+        (constant))))
+  (option
+    (string)))
+
+==================
+Identifiers with keyword prefixes
+==================
+
+#def match-point (x' : Unit) : Unit := x'
+
+---
+
+(source_file
+  (definition
+    (identifier)
+    (parameter
+      (identifier)
+      (constant))
+    (constant)
+    (identifier)))

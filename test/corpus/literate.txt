@@ -1,0 +1,46 @@
+==================
+First Rzk fence with a language declaration
+==================
+
+#lang rzk-1
+
+#section Paths
+#variable A : U
+
+---
+
+(source_file
+  (language)
+  (section
+    (identifier))
+  (assumption
+    (identifier)
+    (universe)))
+
+==================
+Later fence in the same section without a language declaration
+==================
+
+#define constant uses (A) (a : A) : 2 → A
+  := \ t → a
+
+#end Paths
+
+---
+
+(source_file
+  (definition
+    (identifier)
+    (uses
+      (identifier))
+    (parameter
+      (identifier)
+      (identifier))
+    (function_type
+      (constant)
+      (identifier))
+    (lambda
+      (identifier)
+      (identifier)))
+  (end_section
+    (identifier)))
